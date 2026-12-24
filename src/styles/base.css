@@ -1,0 +1,88 @@
+@font-face { font-family: 'Big Shoulders'; src: url('/big-shoulders.woff2') format('woff2'); font-weight: 900; font-display: swap; }
+@font-face { font-family: 'Instrument Sans'; src: url('/instrument-sans.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+/* The taka sign is missing from both, so it comes from a 1 kB file of its own. */
+@font-face { font-family: 'Taka'; src: url('/taka.woff2') format('woff2'); unicode-range: U+09F3; font-weight: 100 800; font-display: swap; }
+/* Arial squeezed to the width of Big Shoulders, so headings do not jump. */
+@font-face { font-family: 'Heading Fallback'; src: local('Arial Black'), local('Arial Bold'), local('Arial'); size-adjust: 62%; ascent-override: 158%; descent-override: 32%; line-gap-override: 0%; }
+
+:root {
+  --ink: #16110f;
+  --coral: #ff4d3f;
+  --coral-dark: #c4281c;
+  --floor: #dde1e4;
+  --chalk: #f4f6f7;
+  --soft: #545b61;
+  /* Competition plate colours: 25, 20, 15 and 10 kg. */
+  --kg25: #e02b20;
+  --kg20: #1759d1;
+  --kg15: #ffc414;
+  --kg10: #12894f;
+  --gutter: clamp(16px, 2.6vw, 44px);
+  --big: 'Big Shoulders', 'Taka', 'Heading Fallback', sans-serif;
+  /* Rubber gym floor: black with coloured crumbs. */
+  --rubber: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cg fill='%23ff4d3f'%3E%3Cpath d='m12 20 4-2 3 4-4 2zM150 62l3-3 3 3-2 3zM70 140l4-1 1 4-4 1zM98 34l2-3 4 2-2 3z'/%3E%3C/g%3E%3Cg fill='%238b9399'%3E%3Cpath d='m40 60 3-2 2 3-3 2zM120 100l4 1-1 3-4-1zM22 116l3-3 2 3-3 2zM166 150l3 1-1 3-3-1zM84 82l2-2 2 2-2 2zM136 16l3 1-1 3-3-1zM54 170l2-3 3 2-2 2z'/%3E%3C/g%3E%3Cg fill='%231759d1'%3E%3Cpath d='m62 24 4 1-2 4-3-2zM172 98l3-2 2 3-3 2zM104 160l4-1 1 3-4 2zM10 160l3-2 2 3-3 2z'/%3E%3C/g%3E%3Cpath fill='%23ffc414' d='m112 66 3-2 2 3-3 2zM36 94l2-3 3 2-2 3z'/%3E%3C/svg%3E");
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 130px; }
+body { margin: 0; background: var(--floor); color: var(--ink); font: 400 16.500px/1.5 'Instrument Sans', 'Taka', Arial, sans-serif; }
+h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset, legend { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; border-radius: 0; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+button:disabled { cursor: not-allowed; }
+b, strong { font-weight: 650; }
+small { font-size: .84em; }
+
+h1, h2 { font: 900 clamp(2.6rem, 6vw, 5.6rem)/.86 var(--big); text-transform: uppercase; text-wrap: balance; }
+h2 { font-size: clamp(2rem, 3.6vw, 3.4rem); line-height: .9; }
+
+:focus-visible { outline: 3px solid var(--kg20); outline-offset: 2px; box-shadow: 0 0 0 2px #fff; }
+main:focus { outline: none; box-shadow: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.skip { position: absolute; left: 12px; top: -80px; z-index: 50; padding: 10px 16px; background: #fff; }
+.skip:focus { top: 12px; }
+
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 8px 24px; background: var(--ink); color: #fff; font: 900 1.4rem/1 var(--big); letter-spacing: .01em; text-transform: uppercase; text-decoration: none; text-align: center; transition: transform .12s, background .15s; }
+.button:hover { background: #3a302c; }
+.button:active { transform: translateY(3px); }
+.button--coral { background: var(--coral); color: var(--ink); }
+.button--coral:hover { background: #ff7468; }
+.button--line { background: none; color: inherit; box-shadow: inset 0 0 0 3px currentColor; }
+.button--line:hover { background: var(--ink); color: #fff; box-shadow: none; }
+.button:disabled { background: #6b6663; color: #fff; }
+.link { display: inline-block; min-height: 44px; padding: 10px 0; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.link:hover { text-decoration-thickness: 4px; }
+
+.field { display: block; }
+.field > span, .field > label { display: block; margin-bottom: 4px; font-weight: 600; }
+.field input, .field select, .field textarea { width: 100%; min-height: 48px; padding: 10px 12px; border: 2px solid var(--ink); background: #fff; }
+.field [aria-invalid='true'] { border-color: var(--coral-dark); background: #fff1ef; }
+.field em, .is-error { display: block; margin-top: 4px; color: #ab1a10; font-style: normal; font-weight: 600; }
+.check { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+input[type='checkbox'], input[type='radio'] { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--ink); }
+
+.page { padding: clamp(28px, 4vw, 60px) var(--gutter) clamp(56px, 7vw, 110px); min-height: 60vh; }
+.page > h1 { margin-bottom: clamp(20px, 3vw, 40px); }
+.nothing { max-width: 32rem; padding: 12px 0 40px; }
+.nothing p { margin-bottom: 20px; font-size: 1.15rem; }
+.nothing .link { margin-left: 20px; }
+.nothing__big { font: 900 clamp(5rem, 16vw, 12rem)/.8 var(--big) !important; }
+.loading { display: grid; gap: 4px; }
+.loading i { height: 120px; background: #fff; animation: pulse 1s infinite alternate; }
+@keyframes pulse { to { opacity: .4; } }
+
+.dialog { width: min(640px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 0; color: inherit; background: #fff; }
+.dialog::backdrop { background: rgb(22 17 15 / .72); }
+.dialog[open] { animation: drop .22s cubic-bezier(.2, .9, .3, 1); }
+.dialog__body { padding: clamp(18px, 4vw, 34px); }
+.dialog__close { float: right; min-height: 44px; margin: -8px 0 0 16px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.dialog--search { margin-top: 6vh; }
+@keyframes drop { from { opacity: 0; transform: translateY(-26px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
