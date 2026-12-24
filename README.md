@@ -2,7 +2,7 @@
 
 A demo store for home gym equipment. *Jorr* is the Bangla word for force, and every product is named after an everyday Bangla word: a foam roller is a *beron* (rolling pin), a tractor tyre is a *chaka* (wheel).
 
-**Live:** https://jorr.netlify.app
+**Live:** https://jorr-gym.netlify.app
 
 ![Home page](docs/home.jpg)
 
