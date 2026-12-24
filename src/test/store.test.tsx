@@ -56,6 +56,15 @@ describe('store', () => {
     expect(screen.getByRole('button', { name: 'Boxing' })).toHaveAttribute('aria-pressed', 'true')
   })
 
+  it('keeps the focus on a filter after arriving through the menu', async () => {
+    const user = userEvent.setup()
+    open('/about')
+    await user.click(screen.getAllByRole('link', { name: 'Equipment' })[0]!)
+    const box = screen.getByRole('checkbox', { name: 'In stock' })
+    await user.click(box)
+    expect(box).toHaveFocus()
+  })
+
   it('shows the template message instead of placing an order', async () => {
     const user = userEvent.setup()
     const request = vi.spyOn(globalThis, 'fetch')

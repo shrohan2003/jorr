@@ -33,7 +33,8 @@ export function Layout() {
     // Back and forward keep the browser's own scroll position.
     if (navigation !== 'POP') window.scrollTo(0, 0)
     main.current?.focus({ preventScroll: true })
-  }, [pathname, navigation])
+    // Only a new page moves the focus. A filter changes the address too, but must leave the visitor where they are.
+  }, [pathname])
 
   return (
     <>
