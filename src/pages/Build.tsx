@@ -6,6 +6,7 @@ import { addLine, bag, totals } from '../lib/bag'
 import { taka } from '../lib/money'
 import { layOut, planLines, PRESETS, readPlan, ROOM, toKit, writePlan, type Plan } from '../lib/planner'
 import { useUrlState } from '../lib/useUrlState'
+import { asset } from '../lib/asset'
 
 const choices = products.filter(inStock)
 
@@ -84,7 +85,7 @@ export function Build() {
               <li key={p.slug} className={picked ? 'is-in' : ''}>
                 <label className="kit">
                   <input type="checkbox" checked={!!picked} onChange={() => toggle(p.slug)} />
-                  <img src={`/photos/${photosOf(p, variant)[0]}-420.avif`} alt="" width={100} height={80} loading="lazy" />
+                  <img src={asset(`/photos/${photosOf(p, variant)[0]}-420.avif`)} alt="" width={100} height={80} loading="lazy" />
                   <span><strong>{p.name}</strong>{p.what}<small>{p.floor ? `${p.floor.map((n) => (n / 100).toFixed(1)).join(' × ')} m` : 'No floor needed'}</small></span>
                 </label>
                 {picked && p.variants.length > 1 ? (

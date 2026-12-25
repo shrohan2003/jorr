@@ -17,7 +17,7 @@ const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/"/g, '&quo
 export function render(path: string) {
   const html = renderToString(
     <StrictMode>
-      <StaticRouter location={path}><App /></StaticRouter>
+      <StaticRouter basename={import.meta.env.BASE_URL} location={import.meta.env.BASE_URL + path.slice(1)}><App /></StaticRouter>
     </StrictMode>,
   )
   const { title, description, image } = pageMeta(path)

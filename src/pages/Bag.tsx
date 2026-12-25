@@ -4,6 +4,7 @@ import { findProduct, findVariant, photosOf } from '../data/products'
 import { bag, maxQty, setQty, totals, TWO_PERSON_KG } from '../lib/bag'
 import { taka } from '../lib/money'
 import { useHydrated } from '../lib/persisted'
+import { asset } from '../lib/asset'
 
 export function Bag() {
   const lines = bag.use()
@@ -35,7 +36,7 @@ export function Bag() {
           const change = (qty: number) => bag.set(setQty(lines, line, qty))
           return (
             <li key={`${line.slug}-${line.variant}`}>
-              <img src={`/photos/${photosOf(product, variant)[0]}-420.avif`} alt="" width={200} height={160} />
+              <img src={asset(`/photos/${photosOf(product, variant)[0]}-420.avif`)} alt="" width={200} height={160} />
               <div className="bag__name">
                 <h2><Link to={`/products/${line.slug}?option=${line.variant}`}>{product.name}</Link></h2>
                 <p>{product.what}{product.variants.length > 1 && `, ${variant.label}`}</p>

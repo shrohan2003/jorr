@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router'
 import { fromPrice, photosOf, products } from '../data/products'
 import { applyFilters, readFilters } from '../lib/filters'
 import { taka } from '../lib/money'
+import { asset } from '../lib/asset'
 
 /** Shows matches while typing. Enter opens the full list. */
 export function Search({ onDone }: { onDone: () => void }) {
@@ -29,7 +30,7 @@ export function Search({ onDone }: { onDone: () => void }) {
         {found.slice(0, 5).map((p) => (
           <li key={p.slug}>
             <Link to={`/products/${p.slug}`} onClick={onDone}>
-              <img src={`/photos/${photosOf(p)[0]}-420.avif`} alt="" width={75} height={60} />
+              <img src={asset(`/photos/${photosOf(p)[0]}-420.avif`)} alt="" width={75} height={60} />
               <span><strong>{p.name}</strong>{p.what}</span>
               <b>{taka(fromPrice(p))}</b>
             </Link>
