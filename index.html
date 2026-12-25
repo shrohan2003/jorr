@@ -1,9 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-mode="night">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#16110f" />
+    <meta name="darkreader-lock" />
+    <script>
+      // Night is the default. A saved day choice is applied before the first paint.
+      try {
+        if (localStorage.getItem('jorr-mode') === 'day') document.documentElement.dataset.mode = 'day'
+      } catch {}
+    </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/big-shoulders.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/instrument-sans.woff2" as="font" type="font/woff2" crossorigin />

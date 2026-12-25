@@ -87,4 +87,14 @@ describe('store', () => {
     expect(JSON.stringify(localStorage)).not.toContain('Test Person')
     expect(bag.get()).toHaveLength(1)
   })
+
+  it('starts at night and remembers day mode', async () => {
+    const user = userEvent.setup()
+    open('/')
+    await user.click(screen.getByRole('button', { name: 'Switch to day mode' }))
+    expect(document.documentElement.dataset.mode).toBe('day')
+    expect(localStorage.getItem('jorr-mode')).toBe('day')
+    await user.click(screen.getByRole('button', { name: 'Switch to night mode' }))
+    expect(document.documentElement.dataset.mode).toBe('night')
+  })
 })

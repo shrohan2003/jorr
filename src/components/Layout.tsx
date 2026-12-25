@@ -6,6 +6,7 @@ import { pageMeta } from '../meta'
 import { Barbell } from './Barbell'
 import { Dialog } from './Dialog'
 import { Logo } from './Logo'
+import { ModeButton } from './ModeButton'
 import { Search } from './Search'
 
 const links = [['/shop', 'Equipment'], ['/build', 'Plan your room'], ['/about', 'The names']] as const
@@ -48,6 +49,7 @@ export function Layout() {
             <NavLink to="/contact" className="only-small">Delivery and contact</NavLink>
           </nav>
           <button type="button" className="header__tool" onClick={() => setSearching(true)}>Search</button>
+          <ModeButton />
           <button type="button" className="header__tool only-small" aria-expanded={menu} aria-controls="menu" onClick={() => setMenu(!menu)}>
             {menu ? 'Close' : 'Menu'}
           </button>

@@ -19,6 +19,7 @@ Jorr is a concept project, not a real shop. Checkout works from start to finish,
 - **A bag with weight.** The bar in the header loads plates as the bag fills, and delivery is charged by the kilogram.
 - **Bundle prices.** Four different things take 5% off, six take 10%.
 - 28 products with options, stock states, search with instant results, and a saved list.
+- **Night mode** is the default, with a day mode one click away in the header. The choice is saved and applied before the page is drawn.
 
 ## Main decisions
 

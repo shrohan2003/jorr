@@ -82,7 +82,7 @@ function Details({ product }: { product: Product }) {
             <div><dt>Carried by</dt><dd>{variant.kg > TWO_PERSON_KG ? 'Two people' : 'One person'}</dd></div>
           </dl>
         </div>
-        <div className="product__photos" key={photosOf(product, variant)[0]}>
+        <div className="product__photos" key={photosOf(product, variant)[0]} role="group" aria-label="Photos" tabIndex={0}>
           {photosOf(product, variant).map((name, i) => (
             <Photo key={name} name={name} sizes="(min-width: 900px) 60vw, 100vw" priority={i === 0}
               alt={i === 0 ? `${product.what}${product.variants.length > 1 && product.option.startsWith('Colour') ? `, ${variant.label}` : ''}` : `${product.what}, another view`} />
